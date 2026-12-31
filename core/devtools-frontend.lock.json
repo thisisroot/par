@@ -1,0 +1,9 @@
+{
+  "name": "chromium-devtools-frontend",
+  "license": "BSD-3-Clause",
+  "milestone": 159,
+  "revision": "1739871",
+  "commit": "a7259f57",
+  "url": "https://www.googleapis.com/download/storage/v1/b/chromium-browser-snapshots/o/Win_x64%2F1739871%2Fdevtools-frontend.zip?alt=media",
+  "sha256": "52b5f9f1b1b7900be9d6cabb9ac6a2d917f811e79b17c1ddaa9b55725b014092"
+}

@@ -1,0 +1,298 @@
+/* Par design tokens. Ice = browsing. Dawn = Par AI. White glass = the one primary action. */
+:root {
+  color-scheme: dark;
+
+  /* ---------- Ink: opaque base under the glass ---------- */
+  --par-ink-0: #07090e;
+  --par-ink-1: #0b0f17;
+  --par-ink-2: #121824;
+  --par-ink-3: #1a2232;
+
+  /* ---------- Text (contrast on ink-1: 16:1, 9:1, 5.6:1) ---------- */
+  --par-text: rgb(255 255 255 / 0.94);
+  --par-text-2: rgb(226 234 248 / 0.72);
+  --par-text-3: rgb(214 225 244 / 0.54);
+  --par-text-ink: #0a0e16;
+
+  /* ---------- Accents ---------- */
+  --par-ice: #a5d4ff;
+  --par-ice-deep: #4e9df0;
+  --par-dawn-1: #ffc9a3;
+  --par-dawn-2: #ff9fa8;
+  --par-dawn-3: #b9a7ff;
+  --par-dawn: linear-gradient(115deg, var(--par-dawn-1), var(--par-dawn-2) 48%, var(--par-dawn-3));
+  --par-ok: #86e8b8;
+  --par-warn: #ffd58a;
+  --par-bad: #ff8f94;
+  --par-close: #e5484d;
+
+  /* ---------- Interactive pointer light ---------- */
+  --par-light-rgb: 190 222 255;
+  --par-light-dawn-rgb: 255 178 170;
+  --par-light-a: 0.26;
+  --par-light-a-press: 0.42;
+  --par-light-rim-a: 0.85;
+
+  /* ---------- Glass fills, four tiers ---------- */
+  --par-glass-1: rgb(255 255 255 / 0.035);
+  --par-glass-2: rgb(255 255 255 / 0.065);
+  --par-glass-3: rgb(255 255 255 / 0.115);
+  --par-glass-4: rgb(24 31 46 / 0.62);
+  --par-glass-solid: #141a27;
+  --par-surface-1: var(--par-glass-solid);
+  --par-surface-2: var(--par-ink-3);
+  --par-input-bg: rgb(0 0 0 / 0.24);
+  --par-border: rgb(255 255 255 / 0.14);
+  --par-accent: var(--par-ice);
+  --par-on-accent: #0a0e16;
+  --par-text-1: var(--par-text);
+
+  /* ---------- Blur recipes ---------- */
+  --par-blur-float: blur(22px) saturate(170%) brightness(1.08);
+  --par-blur-sheet: blur(38px) saturate(180%) brightness(1.04);
+
+  /* ---------- Specular rims ---------- */
+  --par-rim: linear-gradient(155deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.09) 32%, rgb(255 255 255 / 0.05) 64%, rgb(255 255 255 / 0.17));
+  --par-rim-bright: linear-gradient(155deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.14) 34%, rgb(255 255 255 / 0.08) 64%, rgb(255 255 255 / 0.32));
+  --par-rim-ice: linear-gradient(155deg, rgb(214 236 255 / 0.9), rgb(140 200 255 / 0.34) 40%, rgb(140 200 255 / 0.22) 66%, rgb(196 228 255 / 0.62));
+  --par-rim-dawn: linear-gradient(120deg, rgb(255 201 163 / 0.75), rgb(255 159 168 / 0.32) 45%, rgb(185 167 255 / 0.62));
+
+  /* ---------- Elevation ---------- */
+  --par-inner: inset 0 1px 0 rgb(255 255 255 / 0.08), inset 0 -10px 20px -14px rgb(255 255 255 / 0.1);
+  --par-e1: var(--par-inner), 0 1px 2px rgb(0 0 0 / 0.24);
+  --par-e2: var(--par-inner), 0 2px 4px rgb(0 0 0 / 0.2), 0 10px 24px -8px rgb(0 0 0 / 0.44);
+  --par-e3: var(--par-inner), 0 4px 10px rgb(0 0 0 / 0.22), 0 28px 64px -16px rgb(0 0 0 / 0.66);
+  --par-glow-ice: 0 0 0 4px rgb(120 190 255 / 0.13), 0 8px 34px -6px rgb(88 166 255 / 0.38);
+  --par-glow-dawn: 0 8px 34px -8px rgb(255 159 168 / 0.42);
+
+  /* ---------- Surface & accent tokens driven by buildPalette() ---------- */
+  --par-selection: rgb(120 190 255 / 0.32);
+  --par-app-glow-1: rgb(74 134 214 / 0.34);
+  --par-app-glow-2: rgb(214 128 142 / 0.2);
+  --par-app-glow-3: rgb(112 98 214 / 0.2);
+  --par-app-glow-4: rgb(44 122 148 / 0.22);
+  --par-btn-primary-bg: linear-gradient(180deg, #fff, #d9e6f6);
+  --par-btn-primary-shadow: inset 0 1px 0 #fff, inset 0 -6px 12px -6px rgb(96 150 214 / 0.42), 0 8px 26px -8px rgb(150 200 255 / 0.5);
+  --par-url-glow-bg: rgb(14 20 32 / 0.5);
+  --par-url-go-ray: linear-gradient(90deg, transparent, rgb(165 212 255 / 0.42), transparent);
+  --par-ai-pill-bg: linear-gradient(115deg, rgb(255 201 163 / 0.24), rgb(255 159 168 / 0.2) 50%, rgb(185 167 255 / 0.28));
+  --par-feather-a: linear-gradient(120deg, rgb(255 201 163 / 0.3), rgb(255 159 168 / 0.08));
+  --par-feather-b: linear-gradient(120deg, rgb(185 167 255 / 0.32), rgb(165 212 255 / 0.08));
+  --par-panel-glow: radial-gradient(70% 100% at 84% 0, rgb(255 159 168 / 0.17), transparent), radial-gradient(60% 90% at 20% 0, rgb(185 167 255 / 0.13), transparent);
+  --par-user-bubble-bg: linear-gradient(160deg, rgb(150 206 255 / 0.27), rgb(78 157 240 / 0.2));
+  --par-user-bubble-rim: linear-gradient(155deg, rgb(214 236 255 / 0.55), rgb(140 200 255 / 0.14) 45%, rgb(196 228 255 / 0.3));
+  --par-think-ray: linear-gradient(100deg, transparent 30%, rgb(255 214 190 / 0.2) 50%, transparent 70%);
+  --par-chip-on-bg: rgb(150 206 255 / 0.15);
+  --par-chip-on-rim: linear-gradient(155deg, rgb(214 236 255 / 0.5), rgb(140 200 255 / 0.16));
+  --par-send-bg: linear-gradient(180deg, #fff, #ffd9c6 60%, #e6d2ff);
+  --par-send-shadow: inset 0 1px 0 #fff, 0 6px 18px -6px rgb(255 159 168 / 0.6);
+  --par-wiz-bg: linear-gradient(180deg, rgb(52 66 96 / 0.5), rgb(24 31 47 / 0.6) 45%);
+  --par-wiz-sel-bg: rgb(150 206 255 / 0.13);
+  --par-wiz-scan: linear-gradient(180deg, transparent, rgb(165 212 255 / 0.2) 85%, rgb(214 236 255 / 0.62) 99%, transparent);
+  --par-drawer-bg: linear-gradient(180deg, #26304a, #182033 45%);
+  --par-ctrl-track: rgb(255 255 255 / 0.18);
+  --par-mark-ice-0: #ffffff;
+  --par-mark-ice-1: #bfe0ff;
+  --par-mark-ice-2: #62aef8;
+  --par-mark-dawn-0: #ffd9bd;
+  --par-mark-dawn-1: #ff9fa8;
+  --par-mark-dawn-2: #b9a7ff;
+
+  /* ---------- Start canvas & feathers ---------- */
+  --par-sky: radial-gradient(70% 60% at 22% 104%, rgb(255 168 140 / 0.2), transparent 70%),
+    radial-gradient(80% 80% at 80% 0, rgb(66 132 222 / 0.3), transparent 70%),
+    linear-gradient(180deg, #0a111e, #0a0d16 60%, #100f18);
+  --par-start-hero: rgb(28 38 58 / 0.42);
+  --par-start-card: rgb(30 40 60 / 0.4);
+  --par-start-ai: rgb(44 38 56 / 0.44);
+  --par-quill-fill-a: #7fb6ff;
+  --par-quill-fill-b: #ffae9f;
+  --par-quill-fill-end: #e2f1ff;
+  --par-quill-fill-op-mid: 0.13;
+  --par-quill-fill-op-end: 0.3;
+  --par-quill-rim-a: #d6ebff;
+  --par-quill-rim-b: #ffd9c6;
+  --par-quill-rim-end: #ffffff;
+  --par-quill-rim-op-mid: 0.5;
+  --par-quill-rim-op-end: 0.75;
+
+  /* ---------- Shape ---------- */
+  --par-r-xs: 8px;
+  --par-r-sm: 11px;
+  --par-r-md: 14px;
+  --par-r-lg: 20px;
+  --par-r-xl: 28px;
+  --par-r-stage: 14px;
+  --par-r-native: 14px;
+
+  /* ---------- Layout ---------- */
+  --par-titlebar: 52px;
+  --par-rail: 240px;
+  --par-rail-compact: 64px;
+  --par-panel: clamp(340px, 30vw, 396px);
+  --par-gutter: 8px;
+  --par-tab-h: 40px;
+  --par-tab-step: 44px;
+
+  /* ---------- Type ---------- */
+  --par-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --par-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --par-font-mono: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+  --par-text-scale: 1;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-soft: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* Full Light theme token set (>= 4.5:1 text contrast on light glass) */
+html[data-theme="light"] {
+  color-scheme: light;
+  --par-ink-0: #e8eef7;
+  --par-ink-1: #f3f6fb;
+  --par-ink-2: #ffffff;
+  --par-ink-3: #e3ebf5;
+
+  --par-text: rgb(15 23 42 / 0.94);
+  --par-text-2: rgb(30 41 59 / 0.76);
+  --par-text-3: rgb(51 65 85 / 0.66);
+  --par-text-ink: #ffffff;
+
+  --par-ice: #1d6fd8;
+  --par-ice-deep: #1558b0;
+  --par-light-rgb: 29 111 216;
+  --par-light-dawn-rgb: 214 81 106;
+  --par-light-a: 0.14;
+  --par-light-a-press: 0.22;
+  --par-light-rim-a: 0.55;
+  --par-ok: #15803d;
+  --par-warn: #b45309;
+  --par-bad: #be123c;
+
+  --par-glass-1: rgb(15 23 42 / 0.04);
+  --par-glass-2: rgb(255 255 255 / 0.72);
+  --par-glass-3: rgb(255 255 255 / 0.92);
+  --par-glass-4: rgb(248 250 252 / 0.86);
+  --par-glass-solid: #ffffff;
+  --par-surface-1: #ffffff;
+  --par-surface-2: #edf2f8;
+  --par-input-bg: #ffffff;
+  --par-border: rgb(15 23 42 / 0.16);
+  --par-accent: var(--par-ice);
+  --par-on-accent: #ffffff;
+  --par-text-1: var(--par-text);
+  --par-mark-ice-0: #2574db;
+  --par-mark-ice-1: #1560bd;
+  --par-mark-ice-2: #0c3d82;
+
+  --par-rim: linear-gradient(155deg, rgb(255 255 255 / 0.95), rgb(15 23 42 / 0.1) 45%, rgb(15 23 42 / 0.16));
+  --par-rim-bright: linear-gradient(155deg, rgb(255 255 255 / 1), rgb(29 111 216 / 0.25) 50%, rgb(15 23 42 / 0.18));
+  --par-rim-ice: linear-gradient(155deg, rgb(29 111 216 / 0.7), rgb(29 111 216 / 0.28) 50%, rgb(29 111 216 / 0.5));
+
+  --par-inner: inset 0 1px 0 rgb(255 255 255 / 0.85), inset 0 -10px 20px -14px rgb(15 23 42 / 0.05);
+  --par-e1: var(--par-inner), 0 1px 2px rgb(15 23 42 / 0.08);
+  --par-e2: var(--par-inner), 0 2px 6px rgb(15 23 42 / 0.08), 0 10px 24px -8px rgb(15 23 42 / 0.14);
+  --par-e3: var(--par-inner), 0 4px 12px rgb(15 23 42 / 0.1), 0 28px 64px -16px rgb(15 23 42 / 0.22);
+
+  /* Light Home sky & glass cards */
+  --par-sky: radial-gradient(70% 60% at 22% 104%, rgb(255 196 168 / 0.36), transparent 68%),
+    radial-gradient(80% 80% at 80% 0, rgb(147 197 253 / 0.44), transparent 70%),
+    linear-gradient(180deg, #dceafe, #eef4fc 54%, #fafcff);
+  --par-start-hero: rgb(255 255 255 / 0.86);
+  --par-start-card: rgb(255 255 255 / 0.78);
+  --par-start-ai: linear-gradient(115deg, rgb(255 244 238 / 0.88), rgb(255 241 245 / 0.86) 50%, rgb(243 240 255 / 0.88));
+  --par-quill-fill-a: #60a5fa;
+  --par-quill-fill-b: #93c5fd;
+  --par-quill-fill-end: #bfdbfe;
+  --par-quill-fill-op-mid: 0.15;
+  --par-quill-fill-op-end: 0.24;
+  --par-quill-rim-a: #60a5fa;
+  --par-quill-rim-b: #93c5fd;
+  --par-quill-rim-end: #ffffff;
+  --par-quill-rim-op-mid: 0.34;
+  --par-quill-rim-op-end: 0.7;
+}
+
+html[data-reduce-transparency="true"] {
+  --par-glass-4: var(--par-glass-solid);
+  --par-blur-float: none;
+  --par-blur-sheet: none;
+}
+
+html[data-density="compact"] {
+  --par-tab-h: 34px;
+  --par-tab-step: 38px;
+  --par-titlebar: 46px;
+}
+
+html[data-radius="sharp"] {
+  --par-r-xs: 4px;
+  --par-r-sm: 6px;
+  --par-r-md: 8px;
+  --par-r-lg: 12px;
+  --par-r-xl: 16px;
+  --par-r-stage: 8px;
+  --par-r-native: 8px;
+}
+
+html[data-radius="rounded"] {
+  --par-r-xs: 10px;
+  --par-r-sm: 14px;
+  --par-r-md: 18px;
+  --par-r-lg: 24px;
+  --par-r-xl: 32px;
+  --par-r-stage: 18px;
+  --par-r-native: 18px;
+}
+
+/* Per-preset scalars. Springs live in springs.css. */
+:root,
+html[data-motion="balanced"] {
+  --dur-fade: 140ms;
+  --dur-exit: 150ms;
+  --stagger: 18ms;
+  --shift: 0.6;
+  --press: 0.97;
+  --lift: -1px;
+  --ambient: paused;
+}
+html[data-motion="full"] {
+  --dur-fade: 180ms;
+  --dur-exit: 220ms;
+  --stagger: 38ms;
+  --shift: 1;
+  --press: 0.94;
+  --lift: -3px;
+  --ambient: running;
+}
+html[data-motion="minimal"] {
+  --dur-fade: 80ms;
+  --dur-exit: 1ms;
+  --stagger: 0ms;
+  --shift: 0;
+  --press: 1;
+  --lift: 0px;
+  --ambient: paused;
+}
+
+/* Tailwind v4 */
+@theme inline {
+  --color-par-ink: var(--par-ink-1);
+  --color-par-text: var(--par-text);
+  --color-par-text-2: var(--par-text-2);
+  --color-par-text-3: var(--par-text-3);
+  --color-par-ice: var(--par-ice);
+  --color-par-ok: var(--par-ok);
+  --color-par-warn: var(--par-warn);
+  --color-par-bad: var(--par-bad);
+  --color-par-glass-1: var(--par-glass-1);
+  --color-par-glass-2: var(--par-glass-2);
+  --color-par-glass-3: var(--par-glass-3);
+  --radius-par-sm: var(--par-r-sm);
+  --radius-par-md: var(--par-r-md);
+  --radius-par-lg: var(--par-r-lg);
+  --radius-par-xl: var(--par-r-xl);
+  --font-sans: var(--par-font);
+  --font-display: var(--par-font-display);
+}

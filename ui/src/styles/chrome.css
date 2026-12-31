@@ -1,0 +1,112 @@
+/* ===== TitleBar ===== */
+.titlebar {
+  position: relative; z-index: 60; height: var(--par-titlebar); flex: none;
+  display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(180px, 580px) minmax(max-content, 1fr);
+  align-items: center; gap: 12px; padding-left: 16px;
+}
+.tb-left, .tb-right { display: flex; align-items: center; gap: 10px; }
+.tb-right { justify-content: flex-end; height: 100%; }
+.tb-veil { transition: opacity var(--dur-fade) linear; }
+.titlebar[data-veiled] .tb-veil { opacity: 0; }
+.capsule { display: flex; align-items: center; height: 36px; padding: 2px; border-radius: 13px; }
+
+/* URL pill: the plate widens and lights up, the text never moves */
+.url { position: relative; height: 36px; display: flex; align-items: center; }
+.url-plate, .url-glow { position: absolute; inset: 0; border-radius: 13px; pointer-events: none; }
+.url-plate { background: var(--par-glass-2); box-shadow: var(--par-e1); transform: scaleX(0.93); transition: transform var(--dur-glide) var(--ease-glide); }
+.url-plate::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgb(255 255 255 / 0.05); opacity: 0; transition: opacity var(--dur-fade) linear; }
+.url-glow { --rim: var(--par-rim-ice); box-shadow: var(--par-glow-ice); background: var(--par-url-glow-bg); opacity: 0; transform: scale(0.95, 0.9); transition: transform var(--dur-glide) var(--ease-glide), opacity var(--dur-fade) linear; }
+.url:hover .url-plate { transform: scaleX(0.96); }
+.url:hover .url-plate::after { opacity: 1; }
+.url:focus-within .url-plate, .url:focus-within .url-glow { transform: none; }
+.url:focus-within .url-glow { opacity: 1; }
+.url input {
+  position: relative; width: 100%; height: 100%; padding: 0 44px; background: none; border: 0; outline: 0;
+  color: var(--par-text); user-select: text; opacity: 0; transition: opacity var(--dur-fade) linear;
+}
+.url input::placeholder { color: var(--par-text-3); }
+.url:focus-within input, .url[data-empty] input { opacity: 1; }
+.url[data-peeking]:not(:focus-within) input { opacity: 0; }
+.url[data-empty]:not(:focus-within) input { text-align: center; }
+.url-face {
+  position: absolute; inset: 0 44px; display: flex; align-items: center; justify-content: center; gap: 7px;
+  min-width: 0; pointer-events: none; white-space: nowrap; transition: opacity var(--dur-fade) linear, transform var(--dur-glide) var(--ease-glide);
+}
+.url-face > span { overflow: hidden; text-overflow: ellipsis; }
+.url:focus-within .url-face { opacity: 0; transform: translateX(calc(-24px * var(--shift))); }
+.url-face[data-peek="off"] { opacity: 0; transform: translateY(calc(8px * var(--shift))); }
+.url[data-peeking] .url-face:not([data-peek]) { opacity: 0; transform: translateY(calc(-8px * var(--shift))); }
+.url-key { position: absolute; right: 22px; color: var(--par-text-3); font-size: 11px; pointer-events: none; opacity: 0; transition: opacity var(--dur-fade) linear; }
+.url:hover .url-key { opacity: 1; }
+.url:focus-within .url-key { opacity: 0; }
+/* one light pass after Enter; it confirms the submit, it is not a fake progress bar */
+.url-go { position: absolute; inset: 0; border-radius: 13px; overflow: hidden; pointer-events: none; }
+.url-go i { position: absolute; inset: 0; background: var(--par-url-go-ray); transform: translateX(-100%); }
+.url-go[data-go] i { animation: go 620ms var(--ease-out); }
+html[data-motion="minimal"] .url-go i { animation: none; }
+@keyframes go { to { transform: translateX(100%); } }
+
+/* Motion switch: three wave glyphs, one gliding thumb */
+.motion { position: relative; display: grid; grid-template-columns: repeat(3, 30px); height: 36px; padding: 3px; border-radius: 13px; }
+.motion button { position: relative; display: grid; place-items: center; border-radius: 10px; color: var(--par-text-3); }
+.motion button:hover, .motion button[aria-checked="true"] { color: var(--par-text); }
+.thumb { position: absolute; border-radius: 10px; background: var(--par-glass-3); box-shadow: var(--par-e1); transition: transform var(--dur-glide) var(--ease-glide); }
+.motion .thumb { left: 3px; top: 3px; width: 30px; height: 30px; transform: translateX(calc(var(--at) * 30px)); }
+
+.ai-pill { height: 32px; padding: 0 12px 0 9px; border-radius: 11px; display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.ai-pill .lit { position: absolute; inset: 0; z-index: 0; border-radius: inherit; background: var(--par-ai-pill-bg); box-shadow: var(--par-glow-dawn); --rim: var(--par-rim-dawn); opacity: 0; transform: scale(0.9); transition: transform var(--dur-pop) var(--ease-pop), opacity var(--dur-fade) linear; }
+.ai-pill[aria-pressed="true"] .lit { opacity: 1; transform: none; }
+.ready { height: 32px; padding: 0 10px; border-radius: 11px; display: flex; align-items: center; gap: 7px; color: var(--par-text-2); font-variant-numeric: tabular-nums; }
+@media (max-width: 1080px) { .ready .txt { display: none; } }
+@media (max-width: 900px) { .ai-pill .txt { display: none; } .ai-pill { padding: 0 9px; } }
+
+.win { display: flex; height: 100%; }
+.win button { width: 44px; height: 100%; display: grid; place-items: center; color: var(--par-text-2); }
+.win button > span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 11px; }
+.win button:hover { color: var(--par-text); }
+.win .close { --hov: var(--par-close); }
+.win .close:hover { color: #fff; }
+.win button:hover > .hov::after { opacity: 1; }
+
+/* ===== Body and stage ===== */
+.body { flex: 1; min-height: 0; display: flex; padding: 0 var(--par-gutter) var(--par-gutter) 0; }
+.stage { position: relative; flex: 1; min-width: 0; border-radius: var(--par-r-stage); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 14px 44px -14px rgb(0 0 0 / 0.7); background: rgb(6 9 15 / 0.5); overflow: hidden; }
+html[data-theme="light"] .stage { box-shadow: 0 0 0 1px rgb(15 23 42 / 0.1), 0 14px 44px -14px rgb(15 23 42 / 0.18); background: var(--par-ink-1); }
+.stage[data-page="native"] { border-radius: var(--par-r-native, 0px); } /* square until the child window itself is clipped */
+
+/* ===== Vertical tabs ===== */
+.rail { flex: none; width: var(--par-rail); display: flex; flex-direction: column; overflow: hidden; }
+.rail[data-laid="compact"] { width: var(--par-rail-compact); }
+.rail-in { width: var(--par-rail); flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 2px 12px 12px; gap: 10px; }
+.rail[data-laid="compact"] .rail-in { width: var(--par-rail-compact); }
+.lbl { transition: opacity var(--dur-fade) linear, transform var(--dur-glide) var(--ease-glide); }
+.rail[data-compact] .lbl { opacity: 0; transform: translateX(calc(-10px * var(--shift))); }
+
+.newtab { width: 100%; height: 40px; border-radius: var(--par-r-md); display: flex; align-items: center; flex: none; overflow: hidden; font-weight: 500; }
+.newtab .ico, .tab .ico { width: 40px; flex: none; display: grid; place-items: center; }
+.newtab .ico svg { transition: transform var(--dur-pop) var(--ease-pop); }
+.newtab:hover .ico svg { transform: rotate(calc(90deg * var(--shift))); }
+.newtab kbd { margin-left: auto; margin-right: 12px; font: 400 11px var(--par-font); color: var(--par-text-3); }
+
+.tabs { position: relative; flex: 1; min-height: 0; margin: 0 -12px; padding: 0 12px; }
+.tabs-in { position: relative; }
+.glide { position: absolute; left: 0; right: 0; top: 0; height: var(--par-tab-h); border-radius: var(--par-r-md); background: var(--par-glass-3); box-shadow: var(--par-e2); --rim: var(--par-rim-bright); transform: translateY(calc(var(--at) * var(--par-tab-step))); transition: transform var(--dur-glide) var(--ease-glide), opacity var(--dur-fade) linear; }
+.glide::after { content: ""; position: absolute; left: 0; top: 11px; bottom: 11px; width: 3px; border-radius: 0 3px 3px 0; background: var(--par-ice); box-shadow: 0 0 12px var(--par-ice); }
+.tab-row { position: absolute; left: 0; right: 0; top: 0; height: var(--par-tab-h); transform: translateY(calc(var(--at) * var(--par-tab-step))); transition: transform var(--dur-glide) var(--ease-glide); }
+.tab { height: 100%; border-radius: var(--par-r-md); color: var(--par-text-2); --hov: var(--par-glass-2); animation: tab-in var(--dur-pop) var(--ease-pop) backwards; overflow: hidden; }
+.tab[data-active] { color: var(--par-text); --hov: transparent; }
+.tab-hit { width: 100%; height: 100%; display: flex; align-items: center; text-align: left; border-radius: inherit; }
+.tab-hit:focus-visible { outline-offset: -2px; }
+.tab .title { flex: 1; min-width: 0; padding-right: 12px; overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent); }
+.tab:not([data-compact]):hover .title, .tab:not([data-compact]):focus-within .title { mask-image: linear-gradient(90deg, #000 calc(100% - 82px), transparent calc(100% - 60px)); }
+.fav { position: relative; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; font: 650 11px/1 var(--par-font-display); color: #fff; background: linear-gradient(160deg, hsl(var(--h) 62% 62%), hsl(calc(var(--h) + 24) 58% 40%)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.42), 0 2px 6px -2px rgb(0 0 0 / 0.5); transition: opacity var(--dur-unfold) var(--ease-out), transform var(--dur-pop) var(--ease-pop); }
+.tab .title, .tab .fav { transition-property: opacity, transform; }
+.tab[data-sleeping] .title { opacity: 0.55; }
+.tab[data-sleeping] .fav { opacity: 0.38; transform: scale(0.86); }
+.moon { position: absolute; left: 23px; top: 20px; width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; background: var(--par-ink-3); color: var(--par-ice); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16); animation: pop var(--dur-pop) var(--ease-pop); z-index: 2; }
+.tab-acts { position: absolute !important; right: 7px; top: 7px; display: flex; opacity: 0; pointer-events: none; transform: translateX(calc(8px * var(--shift))); transition: opacity var(--dur-fade) linear, transform var(--dur-glide) var(--ease-glide); }
+.tab:not([data-compact]):hover .tab-acts, .tab:not([data-compact]):focus-within .tab-acts { opacity: 1; transform: none; pointer-events: auto; }
+.tab[data-closing] { animation: tab-out var(--dur-exit) var(--ease-in) forwards; pointer-events: none; }
+@keyframes tab-in { from { opacity: 0; transform: translateX(calc(-26px * var(--shift))) scale(calc(1 - 0.08 * var(--shift))); } }
+@keyframes tab-out { to { opacity: 0; transform: translateX(calc(-34px * var(--shift))) scale(calc(1 - 0.1 * var(--shift))); } }
+@keyframes pop { from { opacity: 0; transform: scale(calc(1 - 0.6 * var(--shift))); } }

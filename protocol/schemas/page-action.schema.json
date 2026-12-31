@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://par.dev/protocol/page-action.schema.json",
+  "title": "ParPageAction",
+  "type": "object",
+  "required": ["id", "tabId", "kind", "summary", "requiresConfirmation"],
+  "properties": {
+    "id": { "type": "string" },
+    "tabId": { "type": "string" },
+    "kind": { "type": "string", "enum": ["highlight", "fill", "click", "navigate", "extract"] },
+    "selector": { "type": "string" },
+    "value": { "type": "string" },
+    "url": { "type": "string" },
+    "summary": { "type": "string" },
+    "requiresConfirmation": { "type": "boolean", "default": true }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://par.dev/protocol/stream.schema.json",
+  "title": "ParAiStreamEvent",
+  "type": "object",
+  "required": ["requestId", "kind"],
+  "properties": {
+    "requestId": { "type": "string" },
+    "kind": {
+      "type": "string",
+      "enum": ["start", "delta", "tool_preview", "done", "error"]
+    },
+    "provider": {
+      "type": "string",
+      "enum": ["claude", "codex", "gemini", "ollama", "api"]
+    },
+    "text": { "type": "string" },
+    "error": { "type": "string" }
+  }
+}

@@ -1,0 +1,29 @@
+/* ===== Start canvas ===== */
+.start { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; container-type: size; }
+.sky { position: absolute; inset: 0; z-index: 0; background: var(--par-sky); }
+/* Big glass feathers behind the search bar. Each is its own GPU layer; only transform moves. */
+.plume { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transition: transform 900ms var(--ease-out); transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0); }
+.quill { position: absolute; left: -560px; top: 40px; width: 1px; height: 1px; transform-origin: 0 0; transform: rotate(var(--a)); animation: quill calc(var(--dur-unfold) * 2.2) var(--ease-out) calc(var(--i) * var(--stagger) * 1.6) backwards; }
+.quill svg { position: absolute; left: 0; top: -210px; overflow: visible; will-change: transform; transform-origin: 0 210px; animation: breathe calc(9s + var(--i) * 0.9s) var(--ease-soft) calc(var(--i) * -1.4s) infinite alternate; animation-play-state: var(--ambient); }
+@keyframes quill { from { opacity: 0; transform: rotate(calc(var(--a) + 40deg * var(--shift))) scale(calc(1 - 0.25 * var(--shift))); } }
+@keyframes breathe { from { transform: rotate(-1.6deg); } to { transform: rotate(2.4deg) scale(1.015); } }
+html[data-idle] .quill svg, html[data-idle] .think * { animation-play-state: paused; }
+
+.start-in { position: relative; z-index: 1; width: min(600px, 100cqw - 40px); display: flex; flex-direction: column; align-items: center; }
+.start h1 { margin: 18px 0 26px; font: 350 34px/1.15 var(--par-font-display); letter-spacing: -0.022em; text-align: center; }
+.hero { width: 100%; height: 60px; border-radius: 22px; display: flex; align-items: center; padding: 0 10px 0 20px; gap: 14px; background: var(--par-start-hero); backdrop-filter: var(--par-blur-float); box-shadow: var(--par-e3); --rim: var(--par-rim-bright); }
+.hero .lit { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; --rim: var(--par-rim-ice); box-shadow: var(--par-glow-ice); opacity: 0; transform: scale(0.97, 0.9); transition: transform var(--dur-glide) var(--ease-glide), opacity var(--dur-fade) linear; }
+.hero:focus-within .lit { opacity: 1; transform: none; }
+.hero input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: 0; font-size: 16px; user-select: text; position: relative; }
+.hero input::placeholder { color: var(--par-text-2); }
+.hero .go { width: 40px; height: 40px; border-radius: 14px; padding: 0; transition: transform var(--dur-pop) var(--ease-pop), opacity var(--dur-fade) linear; }
+.hero[data-empty] .go { opacity: 0; pointer-events: none; transform: scale(calc(1 - 0.4 * var(--shift))) translateX(calc(10px * var(--shift))); }
+.cards { width: 100%; margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.card { height: 92px; padding: 14px; border-radius: var(--par-r-lg); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; font-weight: 500; background: var(--par-start-card); backdrop-filter: var(--par-blur-float); box-shadow: var(--par-e2); transition: transform var(--dur-pop) var(--ease-pop); }
+.card:hover { transform: translateY(var(--lift)); }
+.card:active { transform: scale(var(--press)); transition-duration: 70ms; }
+.card .fav { width: 28px; height: 28px; border-radius: 9px; font-size: 13px; }
+.ai-row { width: 100%; margin-top: 10px; height: 56px; padding: 0 16px; border-radius: var(--par-r-lg); display: flex; align-items: center; gap: 13px; text-align: left; background: var(--par-start-ai); backdrop-filter: var(--par-blur-float); box-shadow: var(--par-e2); --rim: var(--par-rim-dawn); }
+.ai-row .key { margin-left: auto; color: var(--par-text-3); font-size: 12px; }
+@container (max-width: 520px) { .cards { grid-template-columns: repeat(2, 1fr); } .card { height: 64px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; } .start h1 { font-size: 26px; margin: 12px 0 18px; } .ai-row .key { display: none; } }
+@container (max-height: 500px) { .start-in > .mark { display: none; } .card { height: 64px; padding: 10px 12px; } .start h1 { margin: 0 0 16px; } }

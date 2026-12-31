@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://par.dev/protocol/context.schema.json",
+  "title": "ParContextAttachment",
+  "type": "object",
+  "required": ["id", "kind", "label"],
+  "properties": {
+    "id": { "type": "string" },
+    "kind": { "type": "string", "enum": ["active_tab", "tab", "file", "selection"] },
+    "label": { "type": "string" },
+    "tabId": { "type": "string" },
+    "url": { "type": "string" },
+    "filePath": { "type": "string" },
+    "mimeType": { "type": "string" },
+    "excerpt": { "type": "string" }
+  }
+}

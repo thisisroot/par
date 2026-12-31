@@ -1,0 +1,203 @@
+/* ===== Base ===== */
+@layer base {
+  html { background: var(--par-ink-1); }
+  html[data-mica] { background: transparent; } /* set only once the Tauri window is transparent */
+  body {
+    margin: 0; overflow: hidden; user-select: none;
+    color: var(--par-text); font: 400 13px/1.45 var(--par-font);
+    font-optical-sizing: auto; -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; cursor: default; }
+}
+.home-tile[data-customizing] .widget-head-title { display: none; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--par-ice); outline-offset: 2px; }
+::selection { background: var(--par-selection); }
+.par-scroll { overflow: hidden auto; }
+.par-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.par-scroll::-webkit-scrollbar-track { background: transparent; }
+.par-scroll::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.18); border-radius: 999px; }
+.par-scroll::-webkit-scrollbar-thumb:hover { background: rgb(255 255 255 / 0.30); }
+.par-scroll::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.par-scroll::-webkit-scrollbar-corner { background: transparent; }
+html[data-theme="light"] .par-scroll::-webkit-scrollbar-thumb { background: rgb(15 23 42 / 0.22); }
+html[data-theme="light"] .par-scroll::-webkit-scrollbar-thumb:hover { background: rgb(15 23 42 / 0.36); }
+
+/* Thin accent-styled range sliders (Home style drawer, etc.) */
+input[type="range"].par-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--par-ctrl-track, rgb(255 255 255 / 0.16));
+  outline: none;
+  cursor: pointer;
+}
+html[data-theme="light"] input[type="range"].par-range {
+  background: var(--par-ctrl-track, rgb(15 23 42 / 0.14));
+}
+input[type="range"].par-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--par-accent);
+  border: 2px solid var(--par-glass-solid);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.28);
+  transition: transform 120ms ease;
+}
+input[type="range"].par-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* ===== Backplate: one static mesh behind all chrome. Never animated. ===== */
+.par-app {
+  position: relative; height: 100vh; width: 100vw; overflow: hidden;
+  display: flex; flex-direction: column; isolation: isolate;
+}
+.par-app::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(60% 70% at 4% 0%, var(--par-app-glow-1), transparent 70%),
+    radial-gradient(46% 60% at 100% 4%, var(--par-app-glow-2), transparent 72%),
+    radial-gradient(50% 60% at 100% 100%, var(--par-app-glow-3), transparent 72%),
+    radial-gradient(44% 50% at 0% 100%, var(--par-app-glow-4), transparent 72%),
+    var(--par-ink-1);
+  transition: background-color 200ms var(--ease-out);
+}
+html[data-motion="minimal"] .par-app::before,
+html[data-motion="minimal"] .settings-shell,
+html[data-motion="minimal"] .stage,
+html[data-motion="minimal"] .panel {
+  transition-duration: 0ms;
+}
+html[data-mica] .par-app::before { opacity: 0.78; }
+
+@property --gx {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: -999px;
+}
+@property --gy {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: -999px;
+}
+
+/* ===== Glass =====
+   .glass          fill + inner light, no blur (cheap: use for everything on the backplate)
+   .glass-float    adds blur, for glass that sits over moving content
+   .rim            the 1px specular border, drawn with a masked gradient + pointer edge light */
+.glass { position: relative; background: var(--par-glass-2); box-shadow: var(--par-e1); }
+.glass-float { position: relative; background: var(--par-glass-4); backdrop-filter: var(--par-blur-float); box-shadow: var(--par-e2); }
+.rim::before {
+  content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: var(--rim, var(--par-rim));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.rim[data-lit]::before {
+  background:
+    radial-gradient(circle 120px at var(--gx, -999px) var(--gy, -999px), rgb(var(--par-light-rgb) / var(--par-light-rim-a)), transparent),
+    var(--rim, var(--par-rim));
+}
+html[data-motion="minimal"] .rim[data-lit]::before,
+html[data-pointer-light="false"] .rim[data-lit]::before {
+  background: var(--rim, var(--par-rim));
+}
+
+/* ===== Pressable: every button ===== */
+.press { transition: transform var(--dur-press) var(--ease-press), opacity var(--dur-fade) linear; }
+.press:active { transform: scale(var(--press)); transition-duration: 70ms; }
+.press:disabled { pointer-events: none; }
+
+/* Interactive pointer light: round soft glow centred on pointer behind content, fading in place. */
+.hov { position: relative; }
+.hov::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms linear;
+  background:
+    radial-gradient(
+      circle var(--gr, 110px) at var(--gx, -999px) var(--gy, -999px),
+      rgb(var(--par-light-rgb) / var(--par-light-a)),
+      rgb(var(--par-light-rgb) / calc(var(--par-light-a) * 0.35)) 45%,
+      transparent
+    ),
+    var(--hov, rgb(255 255 255 / 0.035));
+}
+html[data-theme="light"] .hov::after {
+  background:
+    radial-gradient(
+      circle var(--gr, 110px) at var(--gx, -999px) var(--gy, -999px),
+      rgb(var(--par-light-rgb) / var(--par-light-a)),
+      rgb(var(--par-light-rgb) / calc(var(--par-light-a) * 0.35)) 45%,
+      transparent
+    ),
+    var(--hov, rgb(15 23 42 / 0.035));
+}
+.hov[data-lit]::after { opacity: 1; transition-duration: 90ms; }
+.hov:active { --par-light-a: var(--par-light-a-press); }
+.hov:disabled::after, .hov[aria-disabled="true"]::after { opacity: 0 !important; }
+html[data-motion="minimal"] .hov::after,
+html[data-pointer-light="false"] .hov::after {
+  background: var(--hov, rgb(255 255 255 / 0.09));
+  transition-duration: var(--dur-fade);
+}
+html[data-theme="light"][data-motion="minimal"] .hov::after,
+html[data-theme="light"][data-pointer-light="false"] .hov::after {
+  background: var(--hov, rgb(15 23 42 / 0.06));
+}
+html[data-motion="minimal"] .hov:hover::after,
+html[data-pointer-light="false"] .hov:hover::after { opacity: 1; }
+.hov > * { position: relative; z-index: 1; }
+
+.icon-btn {
+  --gr: 60px;
+  display: grid; place-items: center; width: 32px; height: 32px; flex: none;
+  border-radius: var(--par-r-sm); color: var(--par-text-2);
+}
+.icon-btn:hover { color: var(--par-text); }
+.icon-btn.sm { width: 26px; height: 26px; border-radius: var(--par-r-xs); }
+
+.wing .hov, .ai-pill.hov, .ai-row.hov { --par-light-rgb: var(--par-light-dawn-rgb); }
+.ai-row.hov, .hero.hov, .newtab.hov { --gr: 170px; }
+.tab.hov, .par-menu-item.hov, .par-select-btn.hov, .chip.hov { --gr: 60px; }
+
+/* Primary button */
+.btn-primary {
+  --par-light-rgb: 255 255 255;
+  --par-light-a: 0.35;
+  --par-light-a-press: 0.48;
+  --gr: 90px;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 22px; border-radius: 999px; font-weight: 600; color: var(--par-text-ink);
+  background: var(--par-btn-primary-bg);
+  box-shadow: var(--par-btn-primary-shadow);
+}
+.btn-primary:focus-visible { outline-offset: 3px; }
+
+/* Morphing icon: both glyphs stacked, only transform and opacity change */
+.morph { display: grid; place-items: center; }
+.morph > * { grid-area: 1 / 1; transition: transform var(--dur-pop) var(--ease-pop), opacity var(--dur-fade) linear; }
+.morph > :last-child { opacity: 0; transform: scale(0.4) rotate(-35deg); }
+.morph[data-on] > :first-child { opacity: 0; transform: scale(0.4) rotate(35deg); }
+.morph[data-on] > :last-child { opacity: 1; transform: none; }
+
+/* Generic entrance with a stagger index: style="--i: 3" */
+.rise { animation: rise var(--dur-unfold) var(--ease-unfold) calc(var(--i, 0) * var(--stagger)) backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(calc(16px * var(--shift))) scale(calc(1 - 0.03 * var(--shift))); } }
+
+/* Par mark: feathers open around one pivot */
+.mark { overflow: visible; }
+.mark .blade { transform: rotate(var(--a)); transform-origin: 0 0; }
+.mark[data-unfold] .blade { animation: blade var(--dur-unfold) var(--ease-unfold) calc(80ms + var(--i) * 2 * var(--stagger)) backwards; }
+@keyframes blade { from { transform: rotate(calc(var(--a) + 58deg * var(--shift))) scale(calc(1 - 0.5 * var(--shift))); opacity: 0; } }
+
+/* Status dot */
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--par-text-3)); box-shadow: 0 0 8px var(--c, transparent); flex: none; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-float, .panel-head, .wizard { background: var(--par-glass-solid) !important; backdrop-filter: none !important; }
+}
+@media (forced-colors: active) { .glass, .glass-float { border: 1px solid CanvasText; } }

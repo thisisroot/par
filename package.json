@@ -1,0 +1,17 @@
+{
+  "name": "par",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Par (wing) — a lightweight browser powered by local AI CLIs",
+  "scripts": {
+    "dev": "cd core && ..\\ui\\node_modules\\.bin\\tauri dev",
+    "dev:ui": "npm --prefix ui run dev",
+    "prepare:devtools": "node scripts/fetch-devtools-frontend.mjs",
+    "build": "npm run prepare:devtools && cd core && ..\\ui\\node_modules\\.bin\\tauri build",
+    "build:exe": "npm run prepare:devtools && cd core && ..\\ui\\node_modules\\.bin\\tauri build --no-bundle",
+    "build:ui": "npm --prefix ui run build",
+    "check:ui": "npm --prefix ui run typecheck",
+    "check:core": "cargo check --manifest-path core/Cargo.toml",
+    "check": "npm run check:ui && npm run check:core"
+  }
+}
